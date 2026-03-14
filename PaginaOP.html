@@ -7,6 +7,85 @@
 </head>
 
 <body>
-    
+    <h1>Cubresuite</h1>
+<p>Tienda de cubrelechos y cobijas personalizadas</p>
+
+<hr>
+
+<nav>
+<a href="#productos">Productos</a> |
+<a href="#carrito">Carrito</a> |
+<a href="#seguimiento">Seguimiento de Pedido</a>
+</nav>
+
+<hr>
+
+<h2 id="productos">Productos</h2>
+
+<div>
+<p>Cubrelecho Personalizado</p>
+<button onclick="agregarCarrito('Cubrelecho Personalizado')">Agregar al carrito</button>
+</div>
+
+<div>
+<p>Cobija Premium</p>
+<button onclick="agregarCarrito('Cobija Premium')">Agregar al carrito</button>
+</div>
+
+<div>
+<p>Duvet Deluxe</p>
+<button onclick="agregarCarrito('Duvet Deluxe')">Agregar al carrito</button>
+</div>
+
+<hr>
+
+<h2 id="carrito">Carrito de compras</h2>
+
+<button onclick="mostrarCarrito()">Mostrar carrito</button>
+
+<ul id="listaCarrito"></ul>
+
+<hr>
+
+<h2 id="seguimiento">Seguimiento de pedido</h2>
+
+<p>Ingrese su número de pedido:</p>
+
+<input type="text" id="numeroPedido">
+<button onclick="buscarPedido()">Buscar pedido</button>
+
+<p id="estadoPedido"></p>
+
+<script>
+
+let carrito = [];
+
+function agregarCarrito(producto){
+carrito.push(producto);
+alert(producto + " agregado al carrito");
+}
+
+function mostrarCarrito(){
+let lista = document.getElementById("listaCarrito");
+lista.innerHTML = "";
+
+carrito.forEach(function(producto){
+let item = document.createElement("li");
+item.textContent = producto;
+lista.appendChild(item);
+});
+}
+
+function buscarPedido(){
+let numero = document.getElementById("numeroPedido").value;
+let estado = document.getElementById("estadoPedido");
+
+if(numero === ""){
+estado.textContent = "Por favor ingrese un número de pedido";
+}else{
+estado.textContent = "El pedido " + numero + " está en preparación";
+}
+}
+
 </body>
 </html>
